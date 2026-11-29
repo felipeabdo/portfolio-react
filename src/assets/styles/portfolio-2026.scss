@@ -1300,3 +1300,422 @@ button { font: inherit; }
 .project-preview-window.is-closing {
   transform: var(--preview-close-origin-transform, var(--preview-origin-transform));
 }
+
+/* PORTFOLIO_MOBILE_LAYOUT_REFINEMENT_V1 */
+@media (max-width: 680px) {
+  .page-shell,
+  .header-inner {
+    width: calc(100% - 32px);
+    min-width: 0;
+  }
+
+  .section-pad {
+    padding-block: 64px;
+  }
+
+  .section-heading {
+    margin-bottom: 32px;
+  }
+
+  .section-note,
+  .hero-copy,
+  .about-copy,
+  .project-content,
+  .skill-group,
+  .trajectory-column,
+  .contact-shell {
+    min-width: 0;
+  }
+
+  .section-note,
+  .project-description,
+  .project-highlights li,
+  .github-more > span,
+  .footer-inner > span {
+    overflow-wrap: anywhere;
+  }
+
+  .hero-grid,
+  .about-grid,
+  .projects-grid,
+  .skills-grid,
+  .trajectory-grid {
+    min-width: 0;
+  }
+
+  .hero-portrait-wrap {
+    width: min(88%, 330px);
+    padding: 14px 12px 34px;
+  }
+
+  .portrait-frame {
+    height: clamp(285px, 82vw, 330px);
+  }
+
+  .portrait-note {
+    right: -6px;
+  }
+
+  .floating-code {
+    left: -8px;
+    min-width: min(170px, 70vw);
+  }
+
+  .hero-bottom {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+
+  .hero-bottom > span:first-child {
+    margin-right: auto;
+  }
+
+  .hero-bottom > a {
+    text-align: right;
+  }
+
+  .project-card,
+  .project-preview {
+    min-width: 0;
+  }
+
+  .project-preview {
+    min-height: 0;
+  }
+
+  .project-preview .preview-browser-bar {
+    height: 58px;
+    min-height: 58px;
+    gap: 7px;
+    padding-inline: 9px;
+  }
+
+  .project-preview .preview-browser-address {
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: none;
+    padding-inline: 7px;
+    font-size: 7px;
+  }
+
+  .project-preview .preview-browser-status {
+    flex: 0 0 auto;
+    margin-left: 0;
+    font-size: 7px;
+  }
+
+  .project-preview .preview-browser-expand {
+    min-height: 34px;
+    gap: 5px;
+    padding-inline: 8px;
+    font-size: 8px;
+  }
+
+  .project-preview-poster {
+    display: flex;
+    min-height: 248px;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-end;
+    padding: 18px 16px 70px;
+  }
+
+  .project-preview-poster__copy {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    min-width: 0;
+    margin: auto 0 0;
+    gap: 8px;
+  }
+
+  .project-preview-poster__copy > span {
+    font-size: 7px;
+    line-height: 1.4;
+  }
+
+  .project-preview-poster__copy strong {
+    max-width: 100%;
+    font-size: clamp(20px, 6vw, 26px);
+    line-height: 1.12;
+    overflow-wrap: anywhere;
+  }
+
+  .project-preview-poster__copy small {
+    font-size: 7px;
+    line-height: 1.45;
+    white-space: normal;
+  }
+
+  .project-preview-mobile-trigger {
+    right: 14px;
+    bottom: 14px;
+    left: 14px;
+    width: calc(100% - 28px);
+    min-height: 42px;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 12px;
+    text-align: center;
+    white-space: normal;
+  }
+
+  .project-card--pokedex .project-preview {
+    min-height: 0;
+  }
+
+  .project-overline {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 5px 10px;
+    font-size: 8px;
+  }
+
+  .project-overline > span:first-child {
+    min-width: 0;
+    flex: 1 1 160px;
+    overflow-wrap: anywhere;
+  }
+
+  .project-number {
+    flex: 0 0 auto;
+    margin-left: auto;
+  }
+
+  .project-content {
+    padding: 21px 17px 22px;
+  }
+
+  .project-content h3 {
+    font-size: clamp(21px, 6vw, 25px);
+    overflow-wrap: anywhere;
+  }
+
+  .project-description {
+    min-height: 0;
+  }
+
+  .project-highlights li {
+    font-size: 12px;
+    line-height: 1.65;
+  }
+
+  .project-stack {
+    gap: 6px;
+  }
+
+  .project-stack span {
+    padding: 6px 7px;
+    font-size: 8px;
+  }
+
+  .project-actions {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 13px;
+  }
+
+  .text-link {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .github-more {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+    padding: 18px;
+  }
+
+  .skill-group {
+    min-height: 0;
+    padding: 21px 18px;
+  }
+
+  .skill-group h3 {
+    margin-top: 17px;
+  }
+
+  .skill-tags {
+    gap: 6px;
+  }
+
+  .skill-tags span {
+    padding: 6px 7px;
+    font-size: 8px;
+  }
+
+  .trajectory-grid {
+    gap: 36px;
+  }
+
+  .previous-career {
+    padding: 17px;
+  }
+
+  .contact-shell h2 {
+    font-size: clamp(36px, 10vw, 49px);
+    letter-spacing: -.065em;
+  }
+
+  .contact-intro {
+    font-size: 12px;
+  }
+
+  .contact-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .contact-actions .button {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .contact-details {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .contact-details a {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .footer-inner {
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 380px) {
+  .page-shell,
+  .header-inner {
+    width: calc(100% - 28px);
+  }
+
+  .hero-copy h1 {
+    font-size: clamp(34px, 10vw, 39px);
+  }
+
+  .hero-eyebrow {
+    gap: 7px;
+    letter-spacing: .1em;
+  }
+
+  .hero-portrait-wrap {
+    width: min(92%, 320px);
+  }
+
+  .portrait-frame {
+    height: 290px;
+  }
+
+  .portrait-note {
+    right: -4px;
+    padding: 8px 9px;
+    font-size: 8px;
+  }
+
+  .floating-code {
+    left: -5px;
+    min-width: min(160px, 70vw);
+  }
+
+  .project-content {
+    padding-inline: 15px;
+  }
+
+  .project-preview .preview-browser-bar {
+    gap: 6px;
+    padding-inline: 8px;
+  }
+
+  .project-preview .preview-browser-address {
+    font-size: 6.5px;
+  }
+
+  .project-preview .preview-browser-expand {
+    gap: 4px;
+    padding-inline: 7px;
+  }
+
+  .project-preview-poster {
+    min-height: 254px;
+    padding-inline: 14px;
+    padding-bottom: 68px;
+  }
+
+  .project-preview-poster__copy strong {
+    font-size: 20px;
+  }
+
+  .project-preview-mobile-trigger {
+    right: 12px;
+    bottom: 12px;
+    left: 12px;
+    width: calc(100% - 24px);
+    min-height: 42px;
+    font-size: 10px;
+  }
+
+  .project-content h3 {
+    font-size: 21px;
+  }
+
+  .contact-shell h2 {
+    font-size: clamp(34px, 10.5vw, 39px);
+  }
+
+  .contact-actions .button {
+    padding-inline: 14px;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .project-preview-poster {
+    display: flex;
+    min-height: 248px;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-end;
+    padding: 18px 16px 70px;
+  }
+
+  .project-preview-poster__copy {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    min-width: 0;
+    margin: auto 0 0;
+  }
+
+  .project-preview-mobile-trigger {
+    right: 14px;
+    bottom: 14px;
+    left: 14px;
+    width: calc(100% - 28px);
+    min-height: 42px;
+  }
+
+  .project-card--pokedex .project-preview {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 380px) {
+  .project-preview-poster {
+    min-height: 254px;
+    padding: 18px 14px 68px;
+  }
+
+  .project-preview-mobile-trigger {
+    right: 12px;
+    bottom: 12px;
+    left: 12px;
+    width: calc(100% - 24px);
+    min-height: 42px;
+    font-size: 10px;
+  }
+}
