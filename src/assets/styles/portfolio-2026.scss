@@ -1719,3 +1719,254 @@ button { font: inherit; }
     font-size: 10px;
   }
 }
+
+
+/* PROJECT_EDITORIAL_MOTION_V1 */
+.page-progress {
+  position: fixed;
+  z-index: 90;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 2px;
+  overflow: hidden;
+  background: rgba(210,245,109,.08);
+  pointer-events: none;
+}
+
+.page-progress__fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--accent);
+  box-shadow: 0 0 12px rgba(210,245,109,.55);
+  transform: scaleX(0);
+  transform-origin: left center;
+  will-change: transform;
+}
+
+.capability-ribbon {
+  position: relative;
+  z-index: 2;
+  overflow: hidden;
+  border-block: 1px solid rgba(20,32,23,.13);
+  background: var(--accent);
+  color: #172219;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+}
+
+.capability-ribbon__track {
+  display: flex;
+  width: max-content;
+  min-height: 58px;
+  align-items: center;
+  gap: clamp(26px, 4vw, 56px);
+  padding: 0 28px;
+  animation: capability-ribbon-flow 34s linear infinite;
+  will-change: transform;
+}
+
+.capability-ribbon__item {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 12px;
+  color: #172219;
+  font: 600 9px/1 var(--mono);
+  letter-spacing: .13em;
+  white-space: nowrap;
+}
+
+.capability-ribbon__item i {
+  color: #536c3d;
+  font-size: 14px;
+  font-style: normal;
+}
+
+.capability-ribbon:hover .capability-ribbon__track {
+  animation-play-state: paused;
+}
+
+@keyframes capability-ribbon-flow {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.process-rail {
+  margin-top: 68px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line-strong);
+}
+
+.process-rail__heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  color: var(--accent);
+  font: 9px/1.4 var(--mono);
+  letter-spacing: .12em;
+}
+
+.process-rail__heading small {
+  color: #718076;
+  font: inherit;
+  text-align: right;
+}
+
+.process-rail__steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  margin-top: 27px;
+}
+
+.process-step {
+  position: relative;
+  min-width: 0;
+  padding: 0 22px;
+  border-left: 1px solid var(--line);
+}
+
+.process-step:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.process-step__number {
+  color: #718076;
+  font: 9px/1.2 var(--mono);
+  letter-spacing: .1em;
+}
+
+.process-step h3 {
+  margin: 12px 0 5px;
+  color: var(--ink);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -.035em;
+}
+
+.process-step p {
+  max-width: 210px;
+  margin: 0;
+  color: #8e9d92;
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+.project-card {
+  position: relative;
+  isolation: isolate;
+  --spotlight-x: 50%;
+  --spotlight-y: 50%;
+}
+
+.project-card::before {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(420px circle at var(--spotlight-x) var(--spotlight-y), rgba(210,245,109,.105), transparent 72%);
+  content: '';
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .28s ease;
+}
+
+.project-card:hover::before,
+.project-card:focus-within::before {
+  opacity: 1;
+}
+
+.project-card > .project-preview,
+.project-card > .project-content {
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 900px) {
+  .process-rail { margin-top: 54px; }
+  .process-step { padding-inline: 16px; }
+}
+
+@media (max-width: 680px) {
+  .capability-ribbon__track { min-height: 50px; gap: 24px; padding-inline: 18px; animation-duration: 27s; }
+  .capability-ribbon__item { gap: 9px; font-size: 8px; }
+  .process-rail { margin-top: 42px; padding-top: 18px; }
+  .process-rail__heading { align-items: flex-start; flex-direction: column; gap: 6px; }
+  .process-rail__heading small { text-align: left; }
+  .process-rail__steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 0; margin-top: 23px; }
+  .process-step { padding: 0 14px; }
+  .process-step:nth-child(odd) { padding-left: 0; border-left: 0; }
+  .process-step h3 { margin-top: 9px; font-size: 15px; }
+  .process-step p { font-size: 10px; }
+  .project-card::before { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .capability-ribbon__track { animation: none; }
+  .project-card::before { transition: none; }
+  .page-progress__fill { will-change: auto; }
+}
+
+/* PROJECT_BSP_THUMB_FRAMING */
+.project-preview-poster--bsp > img {
+  object-position: center 14%;
+}
+
+
+/* SANTO_PECADO_PREVIEW_CROP_V2 */
+.project-preview-poster--bsp > img,
+.project-preview-window--bsp .project-preview-window__poster > img {
+  object-position: center top;
+}
+
+
+.project-preview-window--divertin .project-preview-window__poster > img,
+.project-preview-window--casamento .project-preview-window__poster > img {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  opacity: .78;
+}
+
+.project-preview-window--divertin .project-preview-window__poster::after {
+  background: linear-gradient(90deg, rgba(75,44,120,.88), rgba(75,44,120,.20));
+}
+
+.project-preview-window--casamento .project-preview-window__poster::after {
+  background: linear-gradient(90deg, rgba(44,29,21,.72), rgba(44,29,21,.14));
+}
+
+.project-preview-window--pokedex .project-preview-window__poster > img {
+  inset: 14% 9% auto auto;
+  width: 38%;
+  height: 72%;
+  object-fit: contain;
+  object-position: center;
+  opacity: .92;
+}
+
+.project-preview-window--pokedex .project-preview-window__poster::after {
+  background: linear-gradient(90deg, rgba(26,33,73,.88), rgba(26,33,73,.10));
+}
+
+
+/* PROJECT_PREVIEW_TRANSITION_GEOMETRY_SYNC_V1 */
+.project-preview-window__stage {
+  bottom: auto;
+  height: var(--preview-origin-stage-height);
+  transition: height .54s cubic-bezier(.16,1,.3,1);
+}
+
+.project-preview-window.is-expanded .project-preview-window__stage {
+  height: var(--preview-expanded-stage-height);
+}
+
+.project-preview-window.is-closing .project-preview-window__stage {
+  height: var(--preview-origin-stage-height);
+}

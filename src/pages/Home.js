@@ -11,6 +11,21 @@ const navigation = [
   { label: 'Contato', href: '#contato' },
 ];
 
+const capabilityItems = [
+  'DESENVOLVIMENTO WEB',
+  'REACT + NEXT.JS',
+  'INTERFACES WEB',
+  'APIs + INTEGRAÇÕES',
+  'DESIGN ENCONTRA CÓDIGO',
+];
+
+const processSteps = [
+  { number: '01', title: 'Entender', detail: 'Contexto, pessoas e objetivo.' },
+  { number: '02', title: 'Estruturar', detail: 'Conteúdo, fluxo e prioridades.' },
+  { number: '03', title: 'Construir', detail: 'Interface, lógica e integração.' },
+  { number: '04', title: 'Refinar', detail: 'Testes, ajustes e cuidado nos detalhes.' },
+];
+
 const projects = [
   {
     id: 'bsp',
@@ -33,6 +48,7 @@ const projects = [
     previewUrl: 'bsp-site-delta.vercel.app',
     previewImage: 'https://bsp-site-delta.vercel.app/brand/photos/home-hero-complete-960.webp',
     liveUrl: 'https://bsp-site-delta.vercel.app/',
+    previewLiveUrl: 'https://bsp-site-delta.vercel.app/?portfolioPreview=1',
     repoUrl: 'https://github.com/felipeabdo/bsp-site',
   },
   {
@@ -218,8 +234,18 @@ function ProjectLivePreview({ project, previewRef, onOpenPreview }) {
 function ProjectCard({ project, onOpenPreview }) {
   const previewRef = useRef(null);
 
+  const moveSpotlight = (event) => {
+    if (event.pointerType !== 'mouse') return;
+    const bounds = event.currentTarget.getBoundingClientRect();
+    event.currentTarget.style.setProperty('--spotlight-x', `${event.clientX - bounds.left}px`);
+    event.currentTarget.style.setProperty('--spotlight-y', `${event.clientY - bounds.top}px`);
+  };
+
   return (
-    <article className={`project-card project-card--${project.theme}`}>
+    <article
+      className={`project-card project-card--${project.theme}`}
+      onPointerMove={moveSpotlight}
+    >
       <ProjectLivePreview
         project={project}
         previewRef={previewRef}
@@ -274,6 +300,7 @@ function ProjectPreviewWindow({ preview, onDismiss }) {
   const viewportHeight = Math.max(document.documentElement.clientHeight || window.innerHeight, 1);
   const scale = Math.min(preview.origin.width / viewportWidth, 1);
   const clipHeight = Math.min(viewportHeight, preview.origin.height / scale);
+  const originStageHeight = Math.max(Number(preview.origin.posterHeight) || preview.origin.height - 58, 1);
   const windowStyle = {
     '--preview-origin-transform': `translate3d(${preview.origin.left}px, ${preview.origin.top}px, 0) scale(${scale})`,
     '--preview-close-origin-transform': `translate3d(${preview.origin.left}px, ${alignedPageRef.current ? preview.targetTop : preview.origin.top}px, 0) scale(${scale})`,
@@ -281,6 +308,8 @@ function ProjectPreviewWindow({ preview, onDismiss }) {
     '--preview-scale-y': expanded ? 1 : scale,
     '--preview-origin-width': `${preview.origin.width}px`,
     '--preview-clip-height': `${clipHeight}px`,
+    '--preview-origin-stage-height': `${originStageHeight / scale}px`,
+    '--preview-expanded-stage-height': `${Math.max(viewportHeight - 58, 1)}px`,
     '--preview-toolbar-height': '58px',
   };
   const locked = expanded;
@@ -433,7 +462,7 @@ function ProjectPreviewWindow({ preview, onDismiss }) {
     <div
       ref={windowRef}
       data-preview-fluid-fix="true"
-      className={`project-preview-window${expanded ? ' is-expanded' : ''}${closing ? ' is-closing' : ''}`}
+      className={`project-preview-window project-preview-window--${preview.project.theme}${expanded ? ' is-expanded' : ''}${closing ? ' is-closing' : ''}`}
       style={windowStyle}
       role={expanded ? 'dialog' : undefined}
       aria-modal={expanded ? 'true' : undefined}
@@ -472,7 +501,7 @@ function ProjectPreviewWindow({ preview, onDismiss }) {
         </div>
         <iframe
           className="project-preview-window__frame"
-          src={preview.project.liveUrl}
+          src={preview.project.previewLiveUrl || preview.project.liveUrl}
           title={`Projeto ${preview.project.title}`}
           loading="eager"
           scrolling="auto"
@@ -489,10 +518,39 @@ function ProjectPreviewWindow({ preview, onDismiss }) {
 function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [preview, setPreview] = useState(null);
+  const pageProgressRef = useRef(null);
+
+  useEffect(() => {
+    let frame = 0;
+
+    const updateProgress = () => {
+      if (frame) return;
+      frame = window.requestAnimationFrame(() => {
+        const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = scrollableHeight > 0 ? Math.min(window.scrollY / scrollableHeight, 1) : 0;
+        if (pageProgressRef.current) {
+          pageProgressRef.current.style.transform = `scaleX(${progress})`;
+        }
+        frame = 0;
+      });
+    };
+
+    updateProgress();
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    window.addEventListener('resize', updateProgress);
+
+    return () => {
+      window.removeEventListener('scroll', updateProgress);
+      window.removeEventListener('resize', updateProgress);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
+  }, []);
 
   const openPreview = useCallback((project, element, expand = false) => {
     if (!element) return;
     const rect = element.getBoundingClientRect();
+    const poster = element.querySelector('.project-preview-poster');
+    const posterRect = poster ? poster.getBoundingClientRect() : null;
     const scrollY = window.scrollY;
     const maxScrollY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
     const targetScrollY = Math.min(maxScrollY, Math.max(0, scrollY + rect.top));
@@ -503,6 +561,7 @@ function Home() {
         left: rect.left,
         width: rect.width,
         height: rect.height,
+        posterHeight: posterRect ? posterRect.height : Math.max(rect.height - 58, 1),
       },
       card: element.closest('.project-card'),
       scrollY,
@@ -525,6 +584,9 @@ function Home() {
 
   return (
     <div className="portfolio-site">
+      <div className="page-progress" aria-hidden="true">
+        <span ref={pageProgressRef} className="page-progress__fill" />
+      </div>
       <header className="site-header">
         <div className="header-inner">
           <a className="brand" href="#inicio" onClick={closeMenu} aria-label="Felipe Barroso Abdo — início">
@@ -588,6 +650,16 @@ function Home() {
           </div>
         </section>
 
+        <div className="capability-ribbon" role="img" aria-label="Desenvolvimento web, React e Next.js, interfaces web, APIs e integrações, design e código">
+          <div className="capability-ribbon__track" aria-hidden="true">
+            {capabilityItems.concat(capabilityItems).map((item, index) => (
+              <span className="capability-ribbon__item" key={`${item}-${index}`}>
+                <i aria-hidden="true">✳</i>{item}
+              </span>
+            ))}
+          </div>
+        </div>
+
         <section className="about-section section-pad" id="sobre">
           <div className="page-shell">
             <SectionHeading eyebrow="01 / SOBRE MIM" title={<>Tecnologia com repertório.<br /><em>Desenvolvimento com contexto.</em></>} note="Uma trajetória que conecta comunicação, criatividade e construção de produtos digitais." />
@@ -601,6 +673,22 @@ function Home() {
                 <p>Atualmente, estou no penúltimo período de Análise e Desenvolvimento de Sistemas no IESB. Tenho aprofundado meus conhecimentos em desenvolvimento web e transformado aprendizado em prática por meio de projetos publicados, aplicações próprias e soluções construídas para necessidades reais.</p>
                 <p>Gosto de acompanhar o processo de ponta a ponta: entender o problema, estruturar a solução, desenvolver a interface, integrar funcionalidades e cuidar dos detalhes que tornam um produto mais fácil de usar. A música também faz parte da minha trajetória e mantém vivo meu lado criativo e colaborativo.</p>
                 <div className="about-principle"><span>“</span><p>Não vejo design e código como etapas isoladas. Uma boa solução precisa ser útil, clara e bem executada.</p></div>
+              </div>
+            </div>
+
+            <div className="process-rail" aria-label="Etapas de trabalho">
+              <div className="process-rail__heading">
+                <span>DA IDEIA À ENTREGA</span>
+                <small>UM FLUXO SIMPLES, DO CONTEXTO AO DETALHE</small>
+              </div>
+              <div className="process-rail__steps">
+                {processSteps.map((step) => (
+                  <article className="process-step" key={step.number}>
+                    <span className="process-step__number">{step.number}</span>
+                    <h3>{step.title}</h3>
+                    <p>{step.detail}</p>
+                  </article>
+                ))}
               </div>
             </div>
           </div>
@@ -723,3 +811,6 @@ function Home() {
 }
 
 export default Home;
+
+
+/* PROJECT_EDITORIAL_MOTION_V1 */
