@@ -11,13 +11,6 @@ const navigation = [
   { label: 'Contato', href: '#contato' },
 ];
 
-const capabilityItems = [
-  'DESENVOLVIMENTO WEB',
-  'REACT + NEXT.JS',
-  'INTERFACES WEB',
-  'APIs + INTEGRAÇÕES',
-  'DESIGN ENCONTRA CÓDIGO',
-];
 
 const processSteps = [
   { number: '01', title: 'Entender', detail: 'Contexto, pessoas e objetivo.' },
@@ -235,7 +228,6 @@ function ProjectCard({ project, onOpenPreview }) {
   const previewRef = useRef(null);
 
   const moveSpotlight = (event) => {
-    if (event.pointerType !== 'mouse') return;
     const bounds = event.currentTarget.getBoundingClientRect();
     event.currentTarget.style.setProperty('--spotlight-x', `${event.clientX - bounds.left}px`);
     event.currentTarget.style.setProperty('--spotlight-y', `${event.clientY - bounds.top}px`);
@@ -244,6 +236,7 @@ function ProjectCard({ project, onOpenPreview }) {
   return (
     <article
       className={`project-card project-card--${project.theme}`}
+      onPointerDown={moveSpotlight}
       onPointerMove={moveSpotlight}
     >
       <ProjectLivePreview
@@ -650,16 +643,6 @@ function Home() {
           </div>
         </section>
 
-        <div className="capability-ribbon" role="img" aria-label="Desenvolvimento web, React e Next.js, interfaces web, APIs e integrações, design e código">
-          <div className="capability-ribbon__track" aria-hidden="true">
-            {capabilityItems.concat(capabilityItems).map((item, index) => (
-              <span className="capability-ribbon__item" key={`${item}-${index}`}>
-                <i aria-hidden="true">✳</i>{item}
-              </span>
-            ))}
-          </div>
-        </div>
-
         <section className="about-section section-pad" id="sobre">
           <div className="page-shell">
             <SectionHeading eyebrow="01 / SOBRE MIM" title={<>Tecnologia com repertório.<br /><em>Desenvolvimento com contexto.</em></>} note="Uma trajetória que conecta comunicação, criatividade e construção de produtos digitais." />
@@ -814,3 +797,6 @@ export default Home;
 
 
 /* PROJECT_EDITORIAL_MOTION_V1 */
+
+
+/* PROJECT_MOBILE_TOUCH_FINISH_V1 */
