@@ -11,9 +11,9 @@ import CommandPalette from '../components/v2/CommandPalette';
 import RecruiterMode from '../components/v2/RecruiterMode';
 import ContactComposer from '../components/v2/ContactComposer';
 import { projectMatchesFilter } from '../components/v2/stackUtils';
+import pokedexThumb from '../assets/images/pokedex-thumb.svg';
 
 const profilePhoto = require('../assets/images/profile-instagram.jpg');
-const pokedexThumb = require('../assets/images/pokedex-thumb.svg');
 
 const navigation = [
   { label: 'Sobre', href: '#sobre' },
