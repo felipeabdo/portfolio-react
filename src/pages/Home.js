@@ -1,5 +1,16 @@
-import React, { useState, useEffect, useLayoutEffect, useRef, useCallback } from 'react';
+import React, { useState, useEffect, useLayoutEffect, useRef, useCallback, useMemo } from 'react';
 import { createPortal } from 'react-dom';
+// --- v2: componentes novos (sem dependências novas) ---
+import ParticleCanvas from '../components/v2/ParticleCanvas';
+import TypingTerminal from '../components/v2/TypingTerminal';
+import BrasiliaClock from '../components/v2/BrasiliaClock';
+import StatsStrip from '../components/v2/StatsStrip';
+import ProjectFilters from '../components/v2/ProjectFilters';
+import SkillsExplorer from '../components/v2/SkillsExplorer';
+import CommandPalette from '../components/v2/CommandPalette';
+import RecruiterMode from '../components/v2/RecruiterMode';
+import ContactComposer from '../components/v2/ContactComposer';
+import { projectMatchesFilter } from '../components/v2/stackUtils';
 
 const profilePhoto = require('../assets/images/profile-instagram.jpg');
 
@@ -226,18 +237,27 @@ function ProjectLivePreview({ project, previewRef, onOpenPreview }) {
 
 function ProjectCard({ project, onOpenPreview }) {
   const previewRef = useRef(null);
+  // v2: tilt 3D leve (só mouse, respeita prefers-reduced-motion)
+  const [tilt, setTilt] = useState('');
 
   const moveSpotlight = (event) => {
     const bounds = event.currentTarget.getBoundingClientRect();
     event.currentTarget.style.setProperty('--spotlight-x', `${event.clientX - bounds.left}px`);
     event.currentTarget.style.setProperty('--spotlight-y', `${event.clientY - bounds.top}px`);
+    if (event.pointerType !== 'mouse') return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const px = (event.clientX - bounds.left) / bounds.width - 0.5;
+    const py = (event.clientY - bounds.top) / bounds.height - 0.5;
+    setTilt(`perspective(900px) rotateX(${(-py * 5).toFixed(2)}deg) rotateY(${(px * 5).toFixed(2)}deg) translateY(-4px)`);
   };
 
   return (
     <article
-      className={`project-card project-card--${project.theme}`}
+      className={`project-card project-card--${project.theme}${tilt ? ' v2-tilt' : ''}`}
+      style={tilt ? { transform: tilt } : undefined}
       onPointerDown={moveSpotlight}
       onPointerMove={moveSpotlight}
+      onPointerLeave={() => setTilt('')}
     >
       <ProjectLivePreview
         project={project}
@@ -511,7 +531,27 @@ function ProjectPreviewWindow({ preview, onDismiss }) {
 function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [preview, setPreview] = useState(null);
+  // --- v2: estado dos novos recursos ---
+  const [recruiterOpen, setRecruiterOpen] = useState(false);
+  const [paletteOpen, setPaletteOpen] = useState(false);
+  const [activeFilter, setActiveFilter] = useState('Todos');
+  const filteredProjects = useMemo(
+    () => projects.filter((project) => projectMatchesFilter(project, activeFilter)),
+    [activeFilter]
+  );
   const pageProgressRef = useRef(null);
+
+  // v2: paleta de comandos com Ctrl+K / Cmd+K
+  useEffect(() => {
+    const onKeyDown = (event) => {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault();
+        setPaletteOpen((open) => !open);
+      }
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, []);
 
   useEffect(() => {
     let frame = 0;
@@ -601,6 +641,12 @@ function Home() {
             {navigation.map((item) => (
               <a key={item.href} href={item.href} onClick={closeMenu}>{item.label}</a>
             ))}
+            <button className="v2-cmdk-button" type="button" onClick={() => { closeMenu(); setPaletteOpen(true); }} aria-label="Abrir paleta de comandos">
+              <kbd>Ctrl K</kbd>
+            </button>
+            <button className="v2-cmdk-button v2-nav-recruiter" type="button" onClick={() => { closeMenu(); setRecruiterOpen(true); }}>
+              Modo Recrutador
+            </button>
             <a className="nav-contact" href="#contato" onClick={closeMenu}>Vamos conversar <span aria-hidden="true">↗</span></a>
           </nav>
         </div>
@@ -608,6 +654,7 @@ function Home() {
 
       <main>
         <section className="hero-section" id="inicio">
+          <ParticleCanvas />
           <div className="hero-grid page-shell">
             <div className="hero-copy">
               <p className="eyebrow hero-eyebrow"><span className="status-dot" /> DESENVOLVEDOR WEB <span className="eyebrow-divider">/</span> BRASÍLIA, DF</p>
@@ -618,11 +665,13 @@ function Home() {
               <div className="hero-actions">
                 <a className="button button-primary" href="#projetos">Explorar projetos <span aria-hidden="true">↓</span></a>
                 <a className="button button-quiet" href="https://www.linkedin.com/in/felipeabdo/" target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+                <button className="button v2-hero-recruiter" type="button" onClick={() => setRecruiterOpen(true)}>Modo Recrutador</button>
               </div>
               <div className="hero-facts">
                 <div><span>FORMAÇÃO</span><strong>ADS · IESB</strong><small>Penúltimo período</small></div>
                 <div><span>FOCO ATUAL</span><strong>React · Next.js</strong><small>TypeScript · aplicações web</small></div>
               </div>
+              <BrasiliaClock />
             </div>
 
             <div className="hero-portrait-wrap">
@@ -633,7 +682,7 @@ function Home() {
                 <div className="portrait-caption"><span>FELIPE BARROSO ABDO</span><span>DEV / 2026</span></div>
               </div>
               <div className="portrait-note"><span className="note-glyph">✳</span><span>Comunicação<br />encontra código.</span></div>
-              <div className="floating-code"><span className="code-dots">● ● ●</span><code>const <b>idea</b> = build();</code></div>
+              <div className="floating-code"><span className="code-dots">● ● ●</span><TypingTerminal /></div>
             </div>
           </div>
           <div className="hero-bottom page-shell">
@@ -642,6 +691,8 @@ function Home() {
             <a href="#sobre">ROLE PARA CONHECER <span aria-hidden="true">↓</span></a>
           </div>
         </section>
+
+        <StatsStrip />
 
         <section className="about-section section-pad" id="sobre">
           <div className="page-shell">
@@ -680,15 +731,24 @@ function Home() {
         <section className="projects-section section-pad" id="projetos">
           <div className="page-shell">
             <SectionHeading eyebrow="02 / TRABALHOS SELECIONADOS" title={<>Projetos que saíram<br /><em>da ideia para a prática.</em></>} note="Aplicações e sites publicados, com diferentes contextos, desafios e escolhas técnicas." />
-            <div className="projects-grid">
-              {projects.map((project) => (
-                <ProjectCard
-                  key={project.id}
-                  project={project}
-                  onOpenPreview={openPreview}
-                />
-              ))}
-            </div>
+            <ProjectFilters projects={projects} active={activeFilter} onChange={setActiveFilter} />
+            <p className="v2-projects-count" aria-live="polite">
+              {filteredProjects.length} de {projects.length} projetos
+              {activeFilter !== 'Todos' ? ` com ${activeFilter}` : ''}
+            </p>
+            {filteredProjects.length > 0 ? (
+              <div className="projects-grid">
+                {filteredProjects.map((project) => (
+                  <ProjectCard
+                    key={project.id}
+                    project={project}
+                    onOpenPreview={openPreview}
+                  />
+                ))}
+              </div>
+            ) : (
+              <p className="v2-projects-empty">Nenhum projeto com essa tecnologia. Tente outro filtro.</p>
+            )}
             <div className="github-more">
               <span>Quer ver outros experimentos e acompanhar minha evolução?</span>
               <a className="text-link text-link--primary" href="https://github.com/felipeabdo" target="_blank" rel="noreferrer">Explore meu GitHub <span aria-hidden="true">↗</span></a>
@@ -699,16 +759,7 @@ function Home() {
         <section className="skills-section section-pad" id="tecnologias">
           <div className="page-shell">
             <SectionHeading eyebrow="03 / TECNOLOGIAS" title={<>Ferramentas para<br /><em>construir boas soluções.</em></>} note="Tecnologias presentes nos projetos e na minha formação. Aprofundamento contínuo, com foco em aplicações web." />
-            <div className="skills-grid">
-              {skillGroups.map((group, index) => (
-                <article className="skill-group" key={group.title}>
-                  <div className="skill-group-number">0{index + 1}</div>
-                  <h3>{group.title}</h3>
-                  <p>{group.description}</p>
-                  <div className="skill-tags">{group.items.map((item) => <span key={item}>{item}</span>)}</div>
-                </article>
-              ))}
-            </div>
+            <SkillsExplorer skillGroups={skillGroups} projects={projects} />
             <p className="skills-footnote">Também tive contato com Ruby on Rails e Angular em formações e projetos anteriores.</p>
           </div>
         </section>
@@ -770,6 +821,7 @@ function Home() {
               <a href="https://github.com/felipeabdo" target="_blank" rel="noreferrer">github.com/felipeabdo</a>
               <span>Brasília · DF · Brasil</span>
             </div>
+            <ContactComposer />
           </div>
         </section>
       </main>
@@ -788,6 +840,14 @@ function Home() {
           onDismiss={dismissPreview}
         />
       ) : null}
+      <CommandPalette
+        open={paletteOpen}
+        onClose={() => setPaletteOpen(false)}
+        onOpenRecruiter={() => setRecruiterOpen(true)}
+        projects={projects}
+        navigation={navigation}
+      />
+      <RecruiterMode open={recruiterOpen} onClose={() => setRecruiterOpen(false)} />
 
     </div>
   );
