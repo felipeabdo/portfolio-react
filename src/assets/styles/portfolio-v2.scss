@@ -305,3 +305,24 @@
   .project-card.v2-tilt { transition: none; }
   .project-card.v2-tilt { transform: none !important; }
 }
+
+/* ---------- Pokédex: thumb local em tela cheia no poster ---------- */
+.project-preview-poster--pokedex { background-color: #0b2d1e; }
+.project-preview-poster--pokedex > img {
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  opacity: 1;
+}
+.project-preview-poster--pokedex::after {
+  background: linear-gradient(90deg, rgba(4, 20, 13, .72), rgba(4, 20, 13, .08) 62%),
+    linear-gradient(0deg, rgba(4, 20, 13, .55), transparent 55%);
+}
+.project-preview-window--pokedex .project-preview-window__poster > img {
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  opacity: 1;
+}

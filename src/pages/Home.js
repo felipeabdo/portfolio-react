@@ -13,6 +13,7 @@ import ContactComposer from '../components/v2/ContactComposer';
 import { projectMatchesFilter } from '../components/v2/stackUtils';
 
 const profilePhoto = require('../assets/images/profile-instagram.jpg');
+const pokedexThumb = require('../assets/images/pokedex-thumb.svg');
 
 const navigation = [
   { label: 'Sobre', href: '#sobre' },
@@ -116,7 +117,7 @@ const projects = [
     ],
     stack: ['HTML5', 'CSS3', 'JavaScript', 'PokéAPI REST', 'Fetch API', 'localStorage'],
     theme: 'pokedex',
-    previewImage: 'https://js-developer-pokedex-rouge.vercel.app/assets/img/pokeball.svg',
+    previewImage: pokedexThumb,
     previewUrl: 'js-developer-pokedex-rouge.vercel.app',
     liveUrl: 'https://js-developer-pokedex-rouge.vercel.app/',
     repoUrl: 'https://github.com/felipeabdo/js-developer-pokedex',
